@@ -20,3 +20,8 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt):
         # must override
         pass
+
+    def collides_with(self, other):
+        player_position = other.position
+        distance_to_object = self.position.distance_to(player_position)
+        return distance_to_object <= (self.radius + other.radius)
